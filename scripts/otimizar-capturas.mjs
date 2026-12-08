@@ -17,4 +17,10 @@ for (const id of ['fase-forma', 'lamina', 'entrear']) {
     const arquivo = id + (largura === 1440 ? '' : '-' + largura) + '.webp';
     await imagem.clone().resize({ width: largura }).webp({ quality: 87, effort: 6 }).toFile(resolve(destino, arquivo));
   }
+  const mobile = sharp(resolve(candidatos, id + '-mobile.png'));
+  const medidas = await mobile.metadata();
+  if (medidas.width !== 390 || medidas.height !== 844) {
+    throw new Error(id + ': a captura mobile precisa ter 390×844');
+  }
+  await mobile.webp({ quality: 86, effort: 6 }).toFile(resolve(destino, id + '-mobile.webp'));
 }

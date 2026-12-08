@@ -1,0 +1,12 @@
+---
+import type { ImageMetadata } from 'astro';
+import type { ProjetoId } from '../data/projetos';
+interface Props { id: ProjetoId; alt: string; sizes: string; priority?: boolean }
+const {id,alt,sizes,priority=false} = Astro.props;
+const arquivos = import.meta.glob<{default: ImageMetadata}>('../assets/projetos/*.webp',{ eager:true });
+const imagem = (sufixo: string) => arquivos['../assets/projetos/'+id+sufixo+'.webp'].default;
+const desktop = imagem('');
+const mobile = imagem('-mobile');
+const fontes = ['-640','-960',''].map(s => imagem(s).src+' '+imagem(s).width+'w').join(', ');
+---
+<div class:list={['print',id]}><img class="desktop-shot" src={desktop.src} srcset={fontes} sizes={sizes} alt={alt} width={desktop.width} height={desktop.height} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async"/><img class="mobile-shot" src={mobile.src} alt={'Versão para celular da mesma página.'} width={mobile.width} height={mobile.height} loading={priority ? 'eager' : 'lazy'} decoding="async"/></div>

@@ -1,31 +1,7 @@
 ---
 import { retrato } from '../data/retrato';
 ---
-<img
-  class="retrato"
-  {...retrato}
-  alt="Retrato de Joaquim Moura"
-  fetchpriority="high"
-/>
-
-<style>
-  .retrato {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: contain;
-  }
-
-  @media (width > 900px) {
-    .retrato {
-      position: absolute;
-      inset: 0 0 0 auto;
-      width: 82%;
-      height: 100%;
-      object-fit: cover;
-      object-position: right top;
-      /* A borda esquerda se dissolve sob o degradê do hero. */
-      mask-image: linear-gradient(to right, transparent, #000 16%);
-    }
-  }
-</style>
+<div class="portrait-plate">
+  <img class="retrato" {...retrato} alt="Joaquim Moura junto à janela, com luz natural." fetchpriority="high" />
+  <span class="print-mark" aria-hidden="true">jm.</span>
+</div>

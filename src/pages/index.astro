@@ -1,25 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Projects from '../components/Projects.astro';
 import Services from '../components/Services.astro';
+import Partnership from '../components/Partnership.astro';
 import Process from '../components/Process.astro';
+import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
 ---
-<BaseLayout>
-  <Header />
-  <main id="principal" tabindex="-1">
-    <Hero />
-    <Projects />
-    <Services />
-    <Process />
-    <Contact />
-  </main>
-  <Footer />
-</BaseLayout>
-
-<script>
-  import '../scripts/revelar';
-</script>
+<BaseLayout><Hero/><Projects/><Partnership/><Services/><Process/><About/><Contact/></BaseLayout>

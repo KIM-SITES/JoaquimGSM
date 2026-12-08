@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Contact from '../components/Contact.astro';
+import ProjectImage from '../components/ProjectImage.astro';
+import { projetos } from '../data/projetos';
+import { contato } from '../data/contato';
+const destaque = projetos.find(p=>p.id==='entrear')!;
+---
+<BaseLayout titulo="Parcerias de desenvolvimento web — Joaquim Moura" descricao="Desenvolvimento de sites e landing pages sob demanda para agências, designers e gestores de tráfego, com comunicação direta e opção white-label por acordo.">
+<section class="partner-hero section"><div class="shell split"><div class="hero-conteudo"><p class="rubrica">Parcerias de desenvolvimento</p><h1>O site do<br/>seu <em>cliente.</em></h1><p class="intro">Sua direção, meu desenvolvimento.</p><p>Sou Joaquim Moura. Trabalho com agências, designers, social medias e gestores de tráfego que precisam de alguém para desenvolver sites e landing pages sob demanda.</p><a class="botao" href={contato.parceria}>Conversar sobre uma parceria <i aria-hidden="true">↗</i></a></div>
+<div class="partner-sample"><ProjectImage id={destaque.id} alt={destaque.alt} sizes="(min-width: 801px) 45vw, 84vw" priority/><p>Entrear Climatização <span>Estudo demonstrativo</span></p></div>
+</div></section>
+<section class="section paper"><div class="shell split"><div><p class="rubrica">Colaboração</p><h2>Como dividimos <em>o trabalho.</em></h2></div><ol class="collab">
+<li><h3>Você traz o contexto.</h3><p>Partimos do briefing, do layout ou da campanha. Combinamos escopo, prazo, revisões e quem aprova cada etapa.</p></li>
+<li><h3>Eu assumo o desenvolvimento.</h3><p>Construo o site a partir da identidade do cliente. Você fala diretamente comigo, acompanha a prévia e reúne o retorno do cliente.</p></li>
+<li><h3>A entrega leva a marca combinada.</h3><p>Podemos trabalhar em white-label por acordo. A relação comercial continua com você, e o contato com o cliente segue o que definirmos juntos.</p></li>
+</ol></div></section>
+<section class="section projects" id="projetos"><div class="shell"><p class="rubrica">Projetos demonstrativos</p><h2>Da identidade <em>à interface.</em></h2><div class="partner-works">{projetos.filter(p=>p.id!=='entrear').map(p=><article><a class="project-link" href={p.url} target="_blank" rel="noopener noreferrer" ><ProjectImage id={p.id} alt={p.alt} sizes="(min-width: 801px) 38vw, 83vw"/><div class="project-name"><h3>{p.nome}</h3><span class="project-arrow" aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></div></a><p class="project-description">{p.descricao}</p></article>)}</div><a class="link" href={destaque.url}>Visitar o demonstrativo Entrear <i aria-hidden="true">↗</i></a></div></section>
+<Contact parceiro/></BaseLayout>

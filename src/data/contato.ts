@@ -1,7 +1,10 @@
-const numero = '5511942130020';
-const mensagem = 'Olá, Joaquim! Conheci seu portfólio e gostaria de conversar sobre um site para minha empresa.';
-
-export const whatsapp = {
-  telefone: '(11) 94213-0020',
-  url: 'https://wa.me/' + numero + '?text=' + encodeURIComponent(mensagem),
+const base = 'https://wa.me/5511942130020?text=';
+export const contato = {
+  email: 'joaquimgsm.dev@gmail.com',
+  site: base + encodeURIComponent('Olá, Joaquim! Quero conversar sobre o desenvolvimento de um site para minha empresa.'),
+  parceria: base + encodeURIComponent('Olá, Joaquim! Quero conversar sobre uma parceria de desenvolvimento de sites para meus clientes.'),
+  redes: [
+    { nome: 'GitHub', url: 'https://github.com/JoaquimGSM' },
+    { nome: 'LinkedIn', url: 'https://www.linkedin.com/in/joaquimgsm/' },
+  ],
 } as const;

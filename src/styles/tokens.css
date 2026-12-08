@@ -1,45 +1,19 @@
 @font-face {
   font-family: Manrope;
   src: url('/fonts/manrope-latin.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400 800;
+  font-weight: 200 800;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 :root {
-  color-scheme: dark;
-  --grafite: #242322;
-  --painel: #2b2827;
-  --processo: #282526;
-  --texto: #f3f0eb;
-  --suave: #c3bdb9;
-  --lavanda: #c4a9d7;
-  --roxo-profundo: #46344f;
-  --azul-acinzentado: #374b60;
-  --amarelo: #f2d34f;
-  --foco: #ffe478;
-  --linha: rgb(255 255 255 / 16%);
-  --borda-controle: #817777;
-  --raio: 0.5rem;
-
-  --fonte: Manrope, Arial, Helvetica, sans-serif;
-  --titulo-secao: clamp(2.5rem, 6.2vw, 5.375rem);
-  --largura: 82.5rem;
-  --margem: clamp(2rem, 3.89vw, 3.5rem);
-  --respiro: clamp(4rem, 6vw, 5.5rem);
-}
-
-@media (max-width: 900px) {
-  :root {
-    --margem: 1.25rem;
-    --respiro: 2.625rem;
-    --titulo-secao: clamp(2.5rem, 9vw, 4.125rem);
-  }
-}
-
-@media (max-width: 350px) {
-  :root {
-    --margem: 1rem;
-  }
+  --paper: #f6f4ef;
+  --ink: #222126;
+  --muted: #55535b;
+  --rule: #c7c4be;
+  --blue: #393d9b;
+  --violet: #c9b9e8;
+  --night: #22212a;
+  --pale: #f4df80;
+  --serif: Georgia, 'Times New Roman', serif;
+  --space: clamp(1.12rem, 5.5vw, 6rem);
+  --section: clamp(3.75rem, 7.5vw, 8rem);
 }

@@ -12,8 +12,8 @@ export const projetos = [
   {
     id: 'fase-forma',
     nome: 'FASE / FORMA',
-    segmento: 'Iluminação, elétrica e automação.',
-    descricao: 'Uma experiência sobre luz, espaço e percepção.',
+    segmento: 'Iluminação e automação',
+    descricao: 'Luz indireta e interiores em meia-luz dão o tom a uma apresentação de iluminação e automação residencial.',
     url: 'https://fase-forma.vercel.app',
     alt: 'Página inicial de FASE / FORMA com iluminação indireta quente em uma sala e o título “O invisível sustenta”.',
     demonstrativo: true,
@@ -21,8 +21,8 @@ export const projetos = [
   {
     id: 'lamina',
     nome: 'Lâmina Piscinas',
-    segmento: 'Piscinas, projeto e lazer.',
-    descricao: 'Apresentação visual de ambientes e serviços.',
+    segmento: 'Arquitetura de piscinas',
+    descricao: 'A paisagem conduz a navegação. Fotografias amplas e títulos delicados aproximam o projeto de piscinas de um editorial de arquitetura.',
     url: 'https://lamina-chi.vercel.app',
     alt: 'Página inicial de Lâmina com uma piscina diante de um jardim e o título “Piscinas, entre luz e paisagem”.',
     demonstrativo: true,
@@ -30,8 +30,8 @@ export const projetos = [
   {
     id: 'entrear',
     nome: 'Entrear Climatização',
-    segmento: 'Climatização.',
-    descricao: 'Serviços apresentados com clareza e personalidade.',
+    segmento: 'Climatização',
+    descricao: 'Ambientes reais e uma apresentação direta dos serviços orientam a escolha até o pedido de orçamento.',
     url: 'https://entrear.vercel.app',
     alt: 'Página inicial de Entrear com o título “Conforto tem medida” e fotos de ambientes climatizados.',
     demonstrativo: true,
