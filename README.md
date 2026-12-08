@@ -1,17 +1,17 @@
-# Joaquim Moura · Portfólio
+# Joaquim Moura · Design e desenvolvimento de sites
 
-Portfólio comercial de uma página para desenvolvimento de sites. Reúne a apresentação de Joaquim, três projetos demonstrativos, serviços, processo e contato pelo WhatsApp.
+Portfólio de um desenvolvedor independente, feito com Astro, TypeScript e CSS. A página inicial apresenta os trabalhos e atende empresas e parceiros. A rota `/parcerias/` serve como apresentação direta para agências e profissionais de marketing e design.
 
-## Executar
+## Executar e revisar
 
-Use Node.js 24. O requisito mínimo do Astro é 22.23.4. Instale as versões do arquivo de lock e inicie o servidor de desenvolvimento.
+Use Node.js 24 e o arquivo de lock do projeto.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Abra `http://localhost:4321/`. Para revisar o build de produção, encerre o servidor de desenvolvimento e execute:
+Abra a [página inicial local](http://localhost:4321/) ou a [página de parcerias](http://localhost:4321/parcerias/). Para revisar o pacote de produção, encerre o servidor de desenvolvimento e execute os comandos abaixo.
 
 ```sh
 npm run check
@@ -19,46 +19,41 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-## Validar
+## Conteúdo e manutenção
 
-Com o servidor de prévia ativo, execute em outro terminal:
+| Alteração | Local |
+| --- | --- |
+| Curadoria, descrições, URLs e textos alternativos | [Dados dos projetos](src/data/projetos.ts) |
+| WhatsApp, mensagens distintas, e-mail e redes | [Contato](src/data/contato.ts) |
+| Página comercial para parceiros | [Página de parcerias](src/pages/parcerias.astro) |
+| Serviços, etapas e apresentação pessoal | [Componentes](src/components/) |
+| Paleta, tipografia, layout e estados de interação | [Estilos](src/styles/) |
+| Metadados e navegação compartilhados | [Layout principal](src/layouts/BaseLayout.astro) |
+
+Os retratos e as capturas responsivas ficam em `src/assets/`. Para atualizar os demonstrativos, execute `npm run capturar`, confira os seis PNGs e o relatório em `capturas-candidatas/` e rode `npm run otimizar:capturas`. A configuração de cada composição está em [ProjectImage.astro](src/components/ProjectImage.astro) e no CSS. A Manrope é hospedada localmente com [licença OFL](public/fonts/OFL-Manrope.txt).
+
+## Verificação
+
+Com a prévia ativa, execute em um segundo terminal. O teste de zoom usa o Chromium do Playwright. A suíte também usa Google Chrome instalado, Firefox e WebKit. Para selecionar Chromium para os testes que usam Chrome, defina `CHROME_CHANNEL=chromium`.
 
 ```sh
 npx playwright install chromium firefox webkit
 npm test
 npm run qa:destinos
 npm run qa:desempenho
+node scripts/qa/capturar-paginas.mjs
 ```
 
-O Playwright usa o Google Chrome instalado, Firefox e WebKit. Defina `CHROME_CHANNEL=chromium` para usar o Chromium do Playwright no lugar do Chrome. O Lighthouse usa o Chrome do ambiente e aceita `CHROME_PATH` para selecionar o executável. Os comandos de QA usam `PORTFOLIO_URL` quando definido e gravam resultados, imagens e relatórios em `evidencias/` por padrão. A abertura dos destinos depende de rede.
+Os resultados brutos ficam em `evidencias/`. Os arquivos de revisão visual versionados ficam em [docs/capturas](docs/capturas/). `PORTFOLIO_URL` seleciona a prévia e `EVIDENCIAS_DIR` seleciona o diretório de relatórios. A checagem dos destinos requer acesso à internet. Um bloqueio de consulta externa aparece no relatório com o status recebido.
 
-## Editar
+Para atualizar a capa social, abra a prévia já construída, execute `node scripts/gerar-capa.mjs` e faça um novo build.
 
-| Conteúdo | Arquivo |
-| --- | --- |
-| Projetos, segmentos, URLs e textos alternativos | [src/data/projetos.ts](src/data/projetos.ts) |
-| Número e mensagem do WhatsApp | [src/data/contato.ts](src/data/contato.ts) |
-| Textos e layout das seções | [src/components](src/components) |
-| Cores, tipografia e movimento | [src/styles](src/styles) |
-| Metadados, favicon e referência da capa social | [src/layouts/BaseLayout.astro](src/layouts/BaseLayout.astro) |
+## Deploy
 
-A galeria associa as imagens a cada projeto em [Projects.astro](src/components/Projects.astro). Para atualizar as capas, rode `npm run capturar` em ambiente com rede, revise o relatório e abra os PNGs em `capturas-candidatas/`. Depois de validar as capturas desktop, use `npm run otimizar:capturas` para gerar os WebP de 640, 960 e 1440 px.
+1. Na hospedagem, use a raiz deste repositório, Node.js 24 e instalação com `npm ci`.
+2. Na Vercel, selecione o preset Astro. O comando de build é `npm run build` e o diretório de saída é `dist`.
+3. O domínio canônico padrão é `https://joaquim-gsm.vercel.app`. Para outro domínio, defina `PORTFOLIO_SITE_URL` com a origem HTTPS antes do build.
+4. Confira a prévia em `/` e `/parcerias/`, inclusive em acesso direto. Em outra hospedagem estática, habilite a resolução de `index.html` nos diretórios.
+5. Publique em produção após autorização de Joaquim. Se a principal estiver ligada ao deploy automático da Vercel, faça a revisão em uma branch de prévia antes de enviar alterações à principal.
 
-## Publicação
-
-`npm run build` gera o site estático em `dist/`. Em um projeto Vercel, selecione o preset Astro, Node.js 24, comando `npm run build` e saída `dist`. O build também pode ser servido por qualquer hospedagem estática na raiz do domínio.
-
-Defina `PORTFOLIO_SITE_URL` no ambiente do build com a origem pública definitiva, incluindo o protocolo. Essa variável gera o canonical, o `og:url` e as URLs absolutas da capa para Open Graph e Twitter Card. Na prévia local, a capa usa o caminho `/compartilhamento.jpg`.
-
-A [capa social](public/compartilhamento.jpg) tem 1200 × 630 px e usa o retrato aprovado. Para regenerá-la, execute `node scripts/gerar-capa.mjs` com Chromium instalado pelo Playwright.
-
-A Manrope é distribuída com o site em um WOFF2 latino variável sob a licença SIL Open Font License 1.1. [Licença da fonte](public/fonts/OFL-Manrope.txt) · [Origem no Google Fonts](https://github.com/google/fonts/tree/main/ofl/manrope)
-
-O pacote de referência fica em `materiais/`. As evidências ficam em `evidencias/`. As duas pastas ficam fora de `dist/`.
-
-## Evidências
-
-- [Relatório consolidado do refinamento](docs/refinamento.md)
-- [Validação da versão inicial](docs/validacao.md)
-- [Origem das capturas dos projetos](docs/capturas.md)
-- [Histórico Git da versão inicial](evidencias/commits.txt)
+[Direção de arte e skills](DESIGN.md) · [Relatório de validação e capturas](docs/validacao-redesign.md) · [Origem das imagens dos projetos](docs/capturas.md)
