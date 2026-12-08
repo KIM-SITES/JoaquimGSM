@@ -27,7 +27,7 @@ for (const { nome, motor, opcoes } of navegadores) {
       assert.equal(await page.locator(':focus').getAttribute('aria-expanded'), 'false');
       assert.equal(await page.locator('#menu-principal').isVisible(), false);
 
-      for (const destino of ['projetos', 'sobre', 'processo', 'contato']) {
+      for (const destino of ['projetos', 'sobre', 'contato']) {
         await page.getByRole('button', { name: 'Abrir menu' }).click();
         await page.locator('#menu-principal a[href="#' + destino + '"]').focus();
         await page.keyboard.press('Enter');
@@ -51,11 +51,11 @@ for (const { nome, motor, opcoes } of navegadores) {
 
       const fallback = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
       await fallback.goto(url);
-      assert.equal(await fallback.getByRole('navigation').getByRole('link').count(), 4);
+      assert.equal(await fallback.locator('#menu-principal').getByRole('link').count(), 4);
       assert.equal(await fallback.locator('.menu-toggle').isVisible(), false);
       await fallback.getByRole('navigation').getByRole('link', { name: 'Contato' }).click();
       assert.equal(new URL(fallback.url()).hash, '#contato');
-      assert.equal(await fallback.getByRole('link', { name: /Falar no WhatsApp/ }).isVisible(), true);
+      assert.equal(await fallback.getByRole('link', { name: /Quero desenvolver um site/ }).isVisible(), true);
       await fallback.close();
     } finally {
       await browser.close();
@@ -66,14 +66,14 @@ for (const { nome, motor, opcoes } of navegadores) {
 test('axe WCAG 2.2 AA, estrutura e alvos em desktop e mobile', async () => {
   const browser = await chromium.launch(navegadores[0].opcoes);
   try {
-    for (const width of [320, 390, 1440]) {
+    for (const rota of ['/', '/parcerias/']) for (const width of [320, 390, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       const page = await context.newPage();
-      await page.goto(url);
+      await page.goto(new URL(rota,url).href);
       assert.equal(await page.locator('h1').count(), 1);
-      assert.equal(await page.locator('main > section').count(), 5);
+      assert.equal(await page.locator('main > section').count(), rota === '/' ? 7 : 4);
       assert.equal(await page.locator('html').getAttribute('lang'), 'pt-BR');
-      if (width <= 900) await page.getByRole('button', { name: 'Abrir menu' }).click();
+      if (width <= 800) await page.getByRole('button', { name: 'Abrir menu' }).click();
       const resultado = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
@@ -82,7 +82,7 @@ test('axe WCAG 2.2 AA, estrutura e alvos em desktop e mobile', async () => {
           const { width, height } = element.getBoundingClientRect();
           return width < 44 || height < 44;
         }).map((element) => element.textContent.trim()));
-      resultadosAxe.push({ width, regrasAprovadas: resultado.passes.length, violacoes: resultado.violations, itensManuais: resultado.incomplete.map(({ id }) => id), alvos });
+      resultadosAxe.push({ rota, width, regrasAprovadas: resultado.passes.length, violacoes: resultado.violations, itensManuais: resultado.incomplete.map(({ id }) => id), alvos });
       await context.close();
     }
     await salvarRelatorio('acessibilidade.json', resultadosAxe);
@@ -114,6 +114,7 @@ test('zoom de navegador de 200% preserva o fluxo e a navegação', async () => {
     });
     assert.equal(zoom, 2);
     await page.waitForFunction((dpr) => devicePixelRatio >= dpr * 2, antes);
+    await page.locator('.menu-toggle').waitFor({state:'visible'});
     const medidas = await page.evaluate(() => ({
       viewport: innerWidth,
       documento: document.documentElement.scrollWidth,
