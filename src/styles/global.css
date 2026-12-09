@@ -65,8 +65,7 @@ summary {
   gap: clamp(2rem, 7vw, 8rem);
 }
 .split > *,
-.gallery > *,
-.partner-works > * {
+.gallery > * {
   min-width: 0;
 }
 .rubrica,
@@ -120,8 +119,7 @@ p {
 .hero-copy,
 .project-description,
 .services p,
-.steps p,
-.collab p {
+.steps p {
   color: var(--muted);
 }
 .lead {
@@ -428,8 +426,7 @@ nav a[aria-current] {
   font-size: 0.9em;
 }
 .partner-copy > p + p,
-.about-text p + p,
-.partner-hero .intro + p {
+.about-text p + p {
   margin-top: 1rem;
 }
 .partner-copy .acoes {
@@ -438,12 +435,10 @@ nav a[aria-current] {
 .paper h2 em {
   color: var(--blue);
 }
-.services details,
-.collab li {
+.services details {
   border-top: 1px solid var(--rule);
 }
-.services details:last-child,
-.collab li:last-child {
+.services details:last-child {
   border-bottom: 1px solid var(--rule);
 }
 summary {
@@ -482,8 +477,7 @@ details[open] summary span::after {
   border-top: 1px solid var(--rule);
   padding-top: var(--section);
 }
-.steps,
-.collab {
+.steps {
   list-style: none;
   padding: 0;
 }
@@ -563,66 +557,6 @@ footer .mark span {
 }
 footer i {
   margin-left: 0.3rem;
-}
-.partner-hero {
-  background: var(--violet);
-}
-.partner-hero h1 {
-  font-size: clamp(4rem, 7.4vw, 8rem);
-  line-height: 0.93;
-}
-.partner-hero .intro {
-  margin-top: 1.75rem;
-}
-.partner-hero p {
-  max-width: 48ch;
-}
-.partner-hero .botao {
-  margin-top: 1.4rem;
-}
-.partner-hero .split {
-  align-items: center;
-}
-.partner-sample p {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  font-size: 0.82rem;
-  font-weight: 700;
-  margin-top: 0.8rem;
-}
-.partner-sample p span {
-  font-weight: 450;
-}
-.collab {
-  counter-reset: etapa;
-}
-.collab li {
-  counter-increment: etapa;
-  position: relative;
-  padding: 1.35rem 0 1.35rem 3rem;
-}
-.collab li::before {
-  content: counter(etapa, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 1.3rem;
-  color: var(--blue);
-  font: italic 1.4rem var(--serif);
-}
-.collab h3 {
-  font-size: 1.45rem;
-  margin-bottom: 0.5rem;
-}
-.partner-works {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin: 2.5rem 0 1.4rem;
-}
-.partner-works .print {
-  aspect-ratio: 1.6;
 }
 
 @media (max-width: 1000px) {
@@ -725,7 +659,6 @@ footer i {
   }
   .split,
   .gallery,
-  .partner-works,
   .work-fase-forma,
   .work-fase-forma .project-link {
     display: block;
@@ -736,8 +669,7 @@ footer i {
   .gallery {
     margin-top: 1.65rem;
   }
-  .gallery article + article,
-  .partner-works article + article {
+  .gallery article + article {
     margin-top: 2.4rem;
   }
   .work-fase-forma .project-name {
@@ -766,9 +698,6 @@ footer i {
   }
   .steps p {
     grid-column: 2;
-  }
-  .partner-hero .print {
-    aspect-ratio: 1.6;
   }
   .footer-row {
     gap: 0.15rem 1.25rem;

@@ -8,14 +8,30 @@ try {
     viewport: { width: 1200, height: 900 },
     reducedMotion: 'reduce',
   });
-  await page.goto(url);
+  const parceria = process.argv.includes('--parcerias');
+  await page.goto(new URL(parceria ? '/parcerias/' : '/', url).href);
   await page.evaluate(() => document.fonts.ready.then(() => true));
-  await page.locator('.retrato').evaluate((img) => img.decode());
-  const imagem = await page.locator('.hero').screenshot();
+  const abertura = page.locator(parceria ? '.partner-hero' : '.hero');
+  await abertura.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
+  if (parceria) {
+    await page.addStyleTag({ content: `
+      .capa-parcerias { min-height: 630px; }
+      .capa-parcerias .acoes, .mostruario figcaption { display: none; }
+      .resumo-parcerias { font-size: 22px; }
+      .capa-parcerias .signature { font-size: 36px; }
+    ` });
+    await page.locator('.capa-parcerias .hero-conteudo').evaluate(el => {
+      const assinatura = document.createElement('p');
+      assinatura.className = 'signature';
+      assinatura.textContent = 'Joaquim Moura';
+      el.append(assinatura);
+    });
+  }
+  const imagem = await abertura.screenshot();
   await sharp(imagem)
     .resize(1200, 630, { fit: 'contain', background: '#f6f4ef' })
     .jpeg({ quality: 87 })
-    .toFile('public/compartilhamento.jpg');
+    .toFile(parceria ? 'public/parcerias-compartilhamento.jpg' : 'public/compartilhamento.jpg');
 } finally {
   await browser.close();
 }

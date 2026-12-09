@@ -4,7 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 const { titulo = 'Joaquim Moura — Design e desenvolvimento de sites', descricao = 'Sites sob medida para agências, designers e empresas. Conheça os projetos e converse com Joaquim Moura sobre seu site ou uma parceria de desenvolvimento.' } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
-const capa = new URL('/compartilhamento.jpg', Astro.site).href;
+const { imagem = '/compartilhamento.jpg', imagemAlt = 'Joaquim Moura, design e desenvolvimento de sites.' } = Astro.props;
+const capa = new URL(imagem, Astro.site).href;
 ---
 <!doctype html>
 <html lang="pt-BR" data-type="service"><head>
@@ -15,7 +16,7 @@ const capa = new URL('/compartilhamento.jpg', Astro.site).href;
 <meta name="page-type" content="service"/><meta name="site-kind" content="other"/>
 <meta property="og:type" content="website"/><meta property="og:locale" content="pt_BR"/><meta property="og:site_name" content="Joaquim Moura"/>
 <meta property="og:url" content={canonica}/><meta property="og:title" content={titulo}/><meta property="og:description" content={descricao}/>
-<meta property="og:image" content={capa}/><meta property="og:image:alt" content="Joaquim Moura, design e desenvolvimento de sites."/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:image" content={capa}/><meta property="og:image:alt" content={imagemAlt}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content={capa}/>
 </head><body id="inicio"><a class="skip-link" tabindex="0" href="#principal">Pular para o conteúdo</a><Header/><main id="principal" tabindex="-1"><slot/></main><Footer/></body></html>
 <script>import '../scripts/revelar';</script>

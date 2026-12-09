@@ -1,14 +1,22 @@
 ---
 import Mark from './Mark.astro';
+import { contato } from '../data/contato';
 const parceria = Astro.url.pathname.startsWith('/parcerias');
 ---
 <header class="site-header"><div class="shell barra">
   <a class="brand" href="/"><Mark/><span>Joaquim Moura</span></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu" hidden><span class="menu-label">Menu</span> <span aria-hidden="true" class="menu-icon"></span></button>
   <nav id="menu-principal" aria-label="Navegação principal">
-    <a tabindex="0" href="#projetos">Projetos</a><a tabindex="0" href={parceria ? '/#sobre' : '#sobre'}>Sobre</a><a tabindex="0" href="/parcerias/" aria-current={parceria ? 'page' : undefined}>Parcerias</a><a tabindex="0" href="#contato">Contato</a>
+    {parceria ? <>
+      <a href="/">Voltar ao portfólio</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#processo">Como funciona</a>
+      <a class="contato-no-menu" href={contato.proposta}>Conversar sobre parceria</a>
+    </> : <>
+      <a tabindex="0" href="#projetos">Projetos</a><a tabindex="0" href="#sobre">Sobre</a><a tabindex="0" href="/parcerias/">Parcerias</a><a tabindex="0" href="#contato">Contato</a>
+    </>}
   </nav>
-  <a class="header-contato" href="#contato">Vamos conversar <i aria-hidden="true">↗</i></a>
+  <a class="header-contato" href={parceria ? contato.proposta : '#contato'}>{parceria ? 'Conversar sobre parceria' : 'Vamos conversar'} <i aria-hidden="true">↗</i></a>
 </div></header>
 <script>
   const button = document.querySelector<HTMLButtonElement>('.menu-toggle')!;

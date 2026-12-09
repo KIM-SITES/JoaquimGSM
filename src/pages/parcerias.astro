@@ -1,19 +1,130 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Contact from '../components/Contact.astro';
 import ProjectImage from '../components/ProjectImage.astro';
 import { projetos } from '../data/projetos';
 import { contato } from '../data/contato';
-const destaque = projetos.find(p=>p.id==='entrear')!;
+import { retrato } from '../data/retrato';
+import fase from '../assets/projetos/fase-forma-mobile.webp';
+import lamina from '../assets/projetos/lamina-mobile.webp';
+import entrear from '../assets/projetos/entrear-mobile.webp';
+import '../styles/parcerias.css';
+
+const servicos = [
+  'Sites institucionais',
+  'Landing pages',
+  'Redesign de sites',
+  'Desenvolvimento personalizado',
+  'Implementação de interfaces fornecidas por designers',
+];
+const etapas = [
+  ['Briefing', 'Você apresenta a necessidade do cliente, os materiais disponíveis e as expectativas para o projeto.'],
+  ['Alinhamento', 'Definimos o escopo, o investimento, as responsabilidades e o prazo.'],
+  ['Desenvolvimento', 'Assumo a produção do site conforme a direção visual acordada.'],
+  ['Validação e entrega', 'Revisamos a prévia, fazemos os ajustes previstos e entrego o projeto conforme combinamos.'],
+];
 ---
-<BaseLayout titulo="Parcerias de desenvolvimento web — Joaquim Moura" descricao="Desenvolvimento de sites e landing pages sob demanda para agências, designers e gestores de tráfego, com comunicação direta e opção white-label por acordo.">
-<section class="partner-hero section"><div class="shell split"><div class="hero-conteudo"><p class="rubrica">Parcerias de desenvolvimento</p><h1>O site do<br/>seu <em>cliente.</em></h1><p class="intro">Sua direção, meu desenvolvimento.</p><p>Sou Joaquim Moura. Trabalho com agências, designers, social medias e gestores de tráfego que precisam de alguém para desenvolver sites e landing pages sob demanda.</p><a class="botao" href={contato.parceria}>Conversar sobre uma parceria <i aria-hidden="true">↗</i></a></div>
-<div class="partner-sample"><ProjectImage id={destaque.id} alt={destaque.alt} sizes="(min-width: 801px) 45vw, 84vw" priority/><p>Entrear Climatização <span>Estudo demonstrativo</span></p></div>
-</div></section>
-<section class="section paper"><div class="shell split"><div><p class="rubrica">Colaboração</p><h2>Como dividimos <em>o trabalho.</em></h2></div><ol class="collab">
-<li><h3>Você traz o contexto.</h3><p>Partimos do briefing, do layout ou da campanha. Combinamos escopo, prazo, revisões e quem aprova cada etapa.</p></li>
-<li><h3>Eu assumo o desenvolvimento.</h3><p>Construo o site a partir da identidade do cliente. Você fala diretamente comigo, acompanha a prévia e reúne o retorno do cliente.</p></li>
-<li><h3>A entrega leva a marca combinada.</h3><p>Podemos trabalhar em white-label por acordo. A relação comercial continua com você, e o contato com o cliente segue o que definirmos juntos.</p></li>
-</ol></div></section>
-<section class="section projects" id="projetos"><div class="shell"><p class="rubrica">Projetos demonstrativos</p><h2>Da identidade <em>à interface.</em></h2><div class="partner-works">{projetos.filter(p=>p.id!=='entrear').map(p=><article><a class="project-link" href={p.url} target="_blank" rel="noopener noreferrer" ><ProjectImage id={p.id} alt={p.alt} sizes="(min-width: 801px) 38vw, 83vw"/><div class="project-name"><h3>{p.nome}</h3><span class="project-arrow" aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></div></a><p class="project-description">{p.descricao}</p></article>)}</div><a class="link" href={destaque.url}>Visitar o demonstrativo Entrear <i aria-hidden="true">↗</i></a></div></section>
-<Contact parceiro/></BaseLayout>
+<BaseLayout
+  titulo="Desenvolvimento web para parceiros — Joaquim Moura"
+  descricao="Sua agência vende. Eu desenvolvo sites sob demanda para os seus clientes. Conheça os demonstrativos de Joaquim Moura e converse sobre uma parceria."
+  imagem="/parcerias-compartilhamento.jpg"
+  imagemAlt="Sua agência vende. Eu desenvolvo. Parcerias de desenvolvimento web com Joaquim Moura, com três interfaces demonstrativas."
+>
+  <section class="partner-hero" aria-labelledby="proposta-principal">
+    <div class="shell capa-parcerias">
+      <div class="hero-conteudo">
+        <p class="rubrica">Desenvolvimento web para parceiros</p>
+        <h1 id="proposta-principal">Sua agência vende. <em>Eu desenvolvo.</em></h1>
+        <p class="resumo-parcerias">Desenvolvimento de sites personalizados para agências e profissionais criativos que desejam ampliar seus serviços sem aumentar sua equipe.</p>
+        <div class="acoes">
+          <a class="botao" href={contato.proposta}>Vamos conversar <i aria-hidden="true">↗</i></a>
+          <a class="link" href="#projetos">Conheça meu trabalho <i aria-hidden="true">↓</i></a>
+        </div>
+      </div>
+      <figure class="mostruario">
+        <div class="telas" role="img" aria-label="Interfaces móveis dos projetos FASE / FORMA, Lâmina Piscinas e Entrear Climatização">
+          {[fase, lamina, entrear].map(tela => <img src={tela.src} width={tela.width} height={tela.height} alt="" decoding="async" />)}
+        </div>
+        <figcaption>Interfaces selecionadas <span>Projetos demonstrativos</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="projects section selecao" id="projetos">
+    <div class="shell">
+      <p class="rubrica">Projetos demonstrativos</p>
+      <h2>Projetos <em>selecionados.</em></h2>
+      <span id="visitar-demonstrativo" hidden>Visitar projeto demonstrativo. Abre em nova aba.</span>
+      <div class="trabalhos">
+        {projetos.map((projeto, indice) => (
+          <article>
+            <a class="project-link" href={projeto.url} target="_blank" rel="noopener noreferrer"
+              aria-describedby="visitar-demonstrativo">
+              <div data-revelar={indice === 0 ? 'imagem' : undefined}>
+                <ProjectImage id={projeto.id} alt={projeto.alt} sizes="(min-width: 801px) 26vw, (min-width: 601px) 64vw, 80vw" />
+              </div>
+              <div class="project-name">
+                <div><p class="category">{projeto.segmento}</p><h3>{projeto.nome}</h3></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper acordo" aria-labelledby="titulo-acordo">
+    <div class="shell split">
+      <div>
+        <h2 id="titulo-acordo">Você cuida dos seus clientes. <em>Eu cuido do desenvolvimento.</em></h2>
+        <p class="lead">Trabalho com agências, estúdios de branding, designers, gestores de tráfego, social medias e profissionais independentes de marketing.</p>
+      </div>
+      <dl class="termos">
+        <div><dt>Por projeto</dt><dd>Acione o desenvolvimento quando surgir uma demanda. Você pode oferecer sites aos seus clientes sem uma contratação fixa.</dd></div>
+        <div><dt>Direto comigo</dt><dd>Você conversa com quem escreve o código. Desenvolvo cada site a partir da identidade do cliente, do seu briefing ou do layout que você trouxer.</dd></div>
+        <div><dt>Sob a sua marca</dt><dd>Você conduz a relação comercial com o cliente. Se fizer sentido para o projeto, podemos combinar uma entrega white-label.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section escopo" aria-labelledby="titulo-servicos">
+    <div class="shell split">
+      <div><p class="rubrica">Serviços</p><h2 id="titulo-servicos">O que posso <em>desenvolver.</em></h2></div>
+      <ul>{servicos.map(servico => <li>{servico}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section paper fluxo" id="processo">
+    <div class="shell">
+      <h2>Como <em>funciona.</em></h2>
+      <ol class="passos-parceria">
+        {etapas.map(([titulo, descricao], i) => <li>
+          <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3>{titulo}</h3><p>{descricao}</p></div>
+        </li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section autor-parceria" id="sobre">
+    <div class="shell ficha-autor">
+      <img {...retrato} sizes="(min-width: 801px) 25vw, (min-width: 601px) 31vw, 65vw" alt="Joaquim Moura junto à janela." loading="lazy" decoding="async" />
+      <div>
+        <h2>Quem <em>desenvolve.</em></h2>
+        <p>Sou Joaquim Moura, estudante de Engenharia de Software na FIAP e desenvolvedor independente. Meu trabalho combina tecnologia, criatividade e design para construir experiências digitais com identidade própria.</p>
+        <span class="signature" aria-hidden="true">J. Moura</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact section fecho-parcerias" id="contato">
+    <div class="shell split">
+      <h2>Vamos trabalhar <em>juntos?</em></h2>
+      <div>
+        <p>Se você precisa de um parceiro para transformar as demandas dos seus clientes em sites profissionais, vamos conversar.</p>
+        <a class="botao" href={contato.proposta}>Conversar sobre parceria <i aria-hidden="true">↗</i></a>
+        <a class="link" href={'mailto:' + contato.email}>{contato.email}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
