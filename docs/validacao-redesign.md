@@ -1,6 +1,6 @@
 # Validação do redesign · 8 de dezembro de 2026
 
-A revisão usou o build estático servido em `127.0.0.1:4321`. As duas entradas testadas foram `/` e `/parcerias/`. As capturas abaixo correspondem à revisão final.
+A revisão do redesign usou o build estático servido em `127.0.0.1:4321`. As duas entradas testadas foram `/` e `/parcerias/`. A rota comercial passou por uma revisão posterior, descrita na [validação de parcerias](parcerias.md). Os links abaixo abrem as capturas atuais.
 
 | Página | Desktop, 1440 × 900 | Celular, 390 × 844 |
 | --- | --- | --- |

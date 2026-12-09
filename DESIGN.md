@@ -21,7 +21,7 @@ Manrope variável local atende corpo, navegação e títulos. Georgia em itálic
 
 - **FASE / FORMA** abre a galeria. A composição horizontal dá espaço às letras e à iluminação do ambiente. Título, descrição e acesso ao site ficam juntos.
 - **Lâmina Piscinas** recebe um campo azul acinzentado e a tela móvel à esquerda. A composição preserva a paisagem na versão desktop.
-- **Entrear Climatização** recebe fundo verde e mais altura para o celular. Na página de parcerias, o exemplo aparece já na abertura e aproxima a conversa de um pedido concreto de orçamento.
+- **Entrear Climatização** recebe fundo verde e mais altura para o celular. Na página de parcerias, as três interfaces móveis dividem uma prancha índigo dentro da abertura lilás. A galeria seguinte permite ver cada demonstrativo em desktop e celular e visitar o site.
 - **Nova Caeli** foi analisada como proposta demonstrativa. A seleção pública depende de autorização para a marca e as fotografias, ausente no material examinado.
 
 A página comercial explica quem recebe o briefing, desenvolve, valida e conduz a relação com o cliente. O parceiro pode tratar de white-label. Empresa e parceiro chegam ao mesmo número de WhatsApp com textos de entrada diferentes. O e-mail permite contato direto por outro canal.

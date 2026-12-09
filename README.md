@@ -46,7 +46,9 @@ node scripts/qa/capturar-paginas.mjs
 
 Os resultados brutos ficam em `evidencias/`. Os arquivos de revisão visual versionados ficam em [docs/capturas](docs/capturas/). `PORTFOLIO_URL` seleciona a prévia e `EVIDENCIAS_DIR` seleciona o diretório de relatórios. A checagem dos destinos requer acesso à internet. Um bloqueio de consulta externa aparece no relatório com o status recebido.
 
-Para atualizar a capa social, abra a prévia já construída, execute `node scripts/gerar-capa.mjs` e faça um novo build.
+Para atualizar a capa social, abra a prévia já construída, execute `node scripts/gerar-capa.mjs` para a inicial ou `node scripts/gerar-capa.mjs --parcerias` para a página comercial e faça um novo build.
+
+A [validação da página de parcerias](docs/parcerias.md) registra a revisão visual, os testes de navegação e o desempenho da rota comercial.
 
 ## Deploy
 

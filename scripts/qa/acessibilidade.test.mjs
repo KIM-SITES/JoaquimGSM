@@ -71,7 +71,7 @@ test('axe WCAG 2.2 AA, estrutura e alvos em desktop e mobile', async () => {
       const page = await context.newPage();
       await page.goto(new URL(rota,url).href);
       assert.equal(await page.locator('h1').count(), 1);
-      assert.equal(await page.locator('main > section').count(), rota === '/' ? 7 : 4);
+      assert.equal(await page.locator('main > section').count(), 7);
       assert.equal(await page.locator('html').getAttribute('lang'), 'pt-BR');
       if (width <= 800) await page.getByRole('button', { name: 'Abrir menu' }).click();
       const resultado = await new AxeBuilder({ page })

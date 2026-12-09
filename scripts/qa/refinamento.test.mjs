@@ -49,8 +49,13 @@ test('SEO, fonte e capa social em ambas as páginas', async (t) => {
     );
     assert.equal(
       await page.locator('meta[property="og:image"]').getAttribute('content'),
-      new URL('/compartilhamento.jpg', origem).href,
+      new URL(rota === '/' ? '/compartilhamento.jpg' : '/parcerias-compartilhamento.jpg', origem).href,
     );
+    const caminho = new URL(await page.locator('meta[property="og:image"]').getAttribute('content')).pathname;
+    const image = await page.request.get(new URL(caminho, url).href);
+    assert.equal(image.status(), 200);
+    const meta = await sharp(await image.body()).metadata();
+    assert.deepEqual([meta.width, meta.height, meta.format], [1200, 630, 'jpeg']);
     assert.equal(await page.locator('h1').count(), 1);
     titulos.add(await page.title());
     assert.ok(
@@ -61,9 +66,4 @@ test('SEO, fonte e capa social em ambas as páginas', async (t) => {
     );
   }
   assert.equal(titulos.size, 2);
-  const image = await page.request.get(
-    new URL('/compartilhamento.jpg', url).href,
-  );
-  const meta = await sharp(await image.body()).metadata();
-  assert.deepEqual([meta.width, meta.height, meta.format], [1200, 630, 'jpeg']);
 });
